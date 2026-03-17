@@ -2,6 +2,7 @@ package teoria.ejemplo2;
 
 import java.time.LocalDate;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 public class Main {
     public static void main(String[] args) {
@@ -38,6 +39,11 @@ public class Main {
             System.out.printf("La persona con dni 1 se llama %s%n", persona2.get().getNombrePersona());
         else
             System.out.println("no existe esa persona");
-
+        System.out.println("======de mayor a menor=====");
+        aula.getAlumnosOrdenadorPorEdad().forEach(person -> System.out.println(person.getNombrePersona()));
+        System.out.println("====mayor edad===============");
+        OptionalInt oEdadMayor = aula.obtenerEdadMayorAlumno();
+        if (oEdadMayor.isPresent())
+            System.out.printf("La edad mayor es %d%n", oEdadMayor.getAsInt());
     }
 }

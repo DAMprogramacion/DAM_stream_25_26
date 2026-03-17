@@ -1,9 +1,6 @@
 package teoria.ejemplo2;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public class Aula {
     private String nombreAula;
@@ -50,11 +47,29 @@ public class Aula {
         return null;
     }
     public List<Persona> getAlumnosOrdenadorPorEdad () {
+        return alumnos.stream().
+                sorted(Comparator.comparing(Persona::getFechaNacimiento)).
+                toList();
 
     }
-    public Persona getAlumnoMayorEdad() {
+    public List<Persona> getAlumnosMayorEdad() {
+        return alumnos.stream().
+            filter(persona -> Helper.calcularEdad(persona) >= 18).
+            toList();
 
     }
+    public OptionalInt obtenerEdadMayorAlumno () {
+        return alumnos.stream().
+                mapToInt(persona -> Helper.calcularEdad(persona)).
+                max();
+    }
+
+    public int obtenerEdadMayorAlumnoInt () {
+        return alumnos.stream().
+                mapToInt(persona -> Helper.calcularEdad(persona)).
+                max().getAsInt();
+    }
+
 }
 
 
