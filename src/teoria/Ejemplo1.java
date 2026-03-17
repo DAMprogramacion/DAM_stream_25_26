@@ -33,12 +33,13 @@ public class Ejemplo1 {
                 toList();
         nombreEmpiezaPorJOAcabanPorA.forEach(System.out::println);
         System.out.println("=====================");
-        List<String> nombreMayusculaOrdenInverso = nombres.stream(). //lista con los nombre en mayúscula, ordenados alfabéticamente al revéz de Z a A
-                                            map(nombre -> nombre.toUpperCase()).
+        List<String> nombreMayusculaOrdenadoNoAlf = nombres.stream(). //lista con los nombre en mayúscula, ordenados alfabéticamente al revéz de Z a A
+                                           // map(nombre -> nombre.toUpperCase()).
+                                            map(String::toUpperCase).
                                             sorted(Comparator.reverseOrder()).
                                             collect(Collectors.toList());
-        System.out.println(nombreMayusculaOrdenInverso);
-        nombreMayusculaOrdenInverso.forEach(nombre -> System.out.printf("%s ", nombre));
+        System.out.println(nombreMayusculaOrdenadoNoAlf);
+        nombreMayusculaOrdenadoNoAlf.forEach(nombre -> System.out.printf("%s ", nombre));
     }
 
 }
